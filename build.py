@@ -31,6 +31,9 @@ def load_projects():
 PROJECTS = load_projects()
 E = lambda s: html.escape(str(s), quote=True)
 
+def sentence_case(s):
+    return s[:1].upper() + s[1:] if s else s
+
 def categories():
     seen = []
     for p in PROJECTS:
@@ -181,7 +184,7 @@ def build_work():
   <section class="page-head">
     <p class="kicker">Work</p>
     <h1 class="h1">{len(PROJECTS)} pieces, cut to length.</h1>
-    <p class="sub">{E(", ".join(c.lower() for c in cats[:-1]))} and {E(cats[-1].lower())}. Hover a card to see it move.</p>
+    <p class="sub">{E(sentence_case(", ".join(c.lower() for c in cats[:-1]) + " and " + cats[-1].lower()))}. Hover a card to see it move.</p>
   </section>
   <div class="filters" role="group" aria-label="Filter work by type">{chips}</div>
   <div class="grid grid-work" id="grid">
@@ -255,6 +258,7 @@ def build_about():
       <ul class="plain">{credits}</ul>
       <h2 class="mini">Education</h2>
       <ul class="plain"><li><strong>{E(SITE['education'][0])}</strong><br>{E(SITE['education'][1])}</li></ul>
+      {f'<h2 class="mini">Elsewhere</h2><ul class="plain"><li><a class="text-link" href="{E(SITE["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="text-link" href="{E(SITE["behance"])}" target="_blank" rel="noopener">Behance</a></li></ul>' if SITE.get('linkedin') else f'<h2 class="mini">Elsewhere</h2><ul class="plain"><li><a class="text-link" href="{E(SITE["behance"])}" target="_blank" rel="noopener">Behance</a></li></ul>'}
     </aside>
   </div>
 </main>
