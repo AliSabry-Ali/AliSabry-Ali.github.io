@@ -191,3 +191,9 @@ aside .mini:not(:first-child){margin-top:34px}
 .watch{margin:12px 0 0;text-align:right;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .watch a{color:var(--mint)}
 @media (max-width:760px){.watch{text-align:left}}
+
+/* ---- full archive link ---- */
+.archive{margin:clamp(34px,4vw,56px) 0 0;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.archive a{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint);text-decoration:none}
+.archive a:hover{text-decoration:underline}
+.archive-note{font:400 12px/1.4 var(--mono);color:var(--mute)}

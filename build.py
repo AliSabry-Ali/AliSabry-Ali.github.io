@@ -191,6 +191,7 @@ def build_work():
 {cards}
   </div>
   <p class="empty" hidden>Nothing in that section yet.</p>
+  <p class="archive"><a href="{E(SITE['archive'])}" target="_blank" rel="noopener">Full archive on Drive <span aria-hidden="true">↗</span></a><span class="archive-note">Every piece, including the ones not on this page.</span></p>
 </main>
 """
     page = head(f"Work — {SITE['name']}", "Selected video work.", "../") + nav("work", "../") + body + foot("../")
@@ -241,6 +242,11 @@ def build_about():
     langs = "".join(f"<li><span>{E(a)}</span><span class=\"lvl\">{E(b)}</span></li>" for a, b in SITE["languages"])
     credits = "".join(f"<li>{E(c)}</li>" for c in SITE["credits"])
     paras = "".join(f"<p>{E(x)}</p>" for x in SITE["about"])
+    links = []
+    if SITE.get("linkedin"): links.append((SITE["linkedin"], "LinkedIn"))
+    if SITE.get("behance"): links.append((SITE["behance"], "Behance"))
+    if SITE.get("archive"): links.append((SITE["archive"], "Full archive on Drive"))
+    elsewhere = "".join(f'<li><a class="text-link" href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for u, t in links)
     body = f"""<main id="main">
   <section class="page-head">
     <p class="kicker">About</p>
@@ -258,7 +264,8 @@ def build_about():
       <ul class="plain">{credits}</ul>
       <h2 class="mini">Education</h2>
       <ul class="plain"><li><strong>{E(SITE['education'][0])}</strong><br>{E(SITE['education'][1])}</li></ul>
-      {f'<h2 class="mini">Elsewhere</h2><ul class="plain"><li><a class="text-link" href="{E(SITE["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="text-link" href="{E(SITE["behance"])}" target="_blank" rel="noopener">Behance</a></li></ul>' if SITE.get('linkedin') else f'<h2 class="mini">Elsewhere</h2><ul class="plain"><li><a class="text-link" href="{E(SITE["behance"])}" target="_blank" rel="noopener">Behance</a></li></ul>'}
+      <h2 class="mini">Elsewhere</h2>
+      <ul class="plain">{elsewhere}</ul>
     </aside>
   </div>
 </main>
