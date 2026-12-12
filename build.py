@@ -185,7 +185,7 @@ def build_work():
   <section class="page-head">
     <p class="kicker">Work</p>
     <h1 class="h1">{len(PROJECTS)} pieces, cut to length.</h1>
-    <p class="sub">{E(sentence_case(", ".join(c.lower() for c in cats[:-1]) + " and " + cats[-1].lower()))}. Hover a card to see it move.</p>
+    <p class="sub">{E(", ".join(cats[:-1]) + " and " + cats[-1])}. Hover a card to see it move.</p>
   </section>
   <div class="filters" role="group" aria-label="Filter work by type">{chips}</div>
   <div class="grid grid-work" id="grid">
