@@ -214,12 +214,10 @@ def build_project(p, i):
     body = f"""<main id="main">
   <article class="project">
     <p class="back"><a href="../index.html"><span aria-hidden="true">←</span> All work</a></p>
-    <div class="player" style="--ar:{p['aspect']};aspect-ratio:{p['aspect']}">
-      <img src="{poster}" alt="" style="object-position:{p.get('position','50% 50%')}">
-      <button class="play" type="button" data-src="{E(p.get('video') or prev)}" data-external="{'1' if p.get('video') else ''}" data-title="{E(p['title'])}" aria-label="Play {E(p['title'])}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg>
-      </button>
+    <div class="player{'' if not p.get('drive_id') else ' player-drive'}" style="--ar:{p['aspect']};aspect-ratio:{p['aspect']}">
+      {f'<iframe src="https://drive.google.com/file/d/{p["drive_id"]}/preview" title="{E(p["title"])}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>' if p.get('drive_id') else f'<img src="{poster}" alt="" style="object-position:{p.get("position","50% 50%")}"><button class="play" type="button" data-src="{E(p.get("video") or prev)}" data-external="{1 if p.get("video") else 0}" data-title="{E(p["title"])}" aria-label="Play {E(p["title"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg></button>'}
     </div>
+    {f'<p class="watch"><a href="https://drive.google.com/file/d/{p["drive_id"]}/view" target="_blank" rel="noopener">Open in Drive <span aria-hidden="true">↗</span></a></p>' if p.get('drive_id') else ''}
     <div class="project-head">
       <h1>{E(p['title'])}</h1>
       <p class="sub">{E(p['summary'])}</p>
