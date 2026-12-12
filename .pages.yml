@@ -1,0 +1,51 @@
+media:
+  input: media
+  output: /media
+content:
+  - name: site
+    label: Site details
+    type: file
+    path: content/site.json
+    fields:
+      - {name: name, label: Name, type: string}
+      - {name: nameAr, label: Name in Arabic, type: string}
+      - {name: role, label: Role, type: string}
+      - {name: headline, label: Headline, type: string}
+      - {name: subhead, label: Subheading, type: text}
+      - {name: based, label: Based in, type: string}
+      - {name: email, label: Email, type: string}
+      - {name: phone, label: Phone, type: string}
+      - {name: behance, label: Behance URL, type: string}
+      - {name: linkedin, label: LinkedIn URL, type: string}
+      - {name: availability, label: Availability line, type: string}
+      - {name: about, label: About paragraphs, type: text, list: true}
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - {name: when, label: Dates, type: string}
+          - {name: org, label: Organisation, type: string}
+          - {name: role, label: Role, type: string}
+  - name: projects
+    label: Work
+    type: file
+    path: content/projects.json
+    fields:
+      - name: list
+        label: Pieces
+        type: object
+        list: true
+        fields:
+          - {name: slug, label: Folder name, type: string}
+          - {name: title, label: Title, type: string}
+          - {name: client, label: Client (leave empty if unsure), type: string}
+          - {name: category, label: Section, type: string}
+          - {name: duration, label: Length, type: string}
+          - {name: format, label: Format, type: string}
+          - {name: aspect, label: Aspect ratio, type: string}
+          - {name: summary, label: One-line summary, type: string}
+          - {name: body, label: Description, type: text}
+          - {name: poster, label: Poster file, type: string, default: poster.jpg}
+          - {name: preview, label: Preview file, type: string, default: preview.mp4}
+          - {name: position, label: Crop position, type: string, default: "50% 50%"}

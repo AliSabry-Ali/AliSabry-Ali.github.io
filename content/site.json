@@ -1,0 +1,35 @@
+{
+  "name": "Ali Sabry",
+  "nameAr": "علي صبري",
+  "role": "Video editor",
+  "headline": "Video editor.",
+  "subhead": "Football, broadcast and matchday. Cut for television, then cut again for the phone.",
+  "based": "Giza, Egypt",
+  "email": "alisabry075@gmail.com",
+  "phone": "+20 114 647 0022",
+  "behance": "https://www.behance.net/alisabry15",
+  "behanceLabel": "alisabry15",
+  "linkedin": "",
+  "availability": "Available for freelance and full-time",
+  "about": [
+    "I edit video for football. Short-form, matchday promos, broadcast graphics, data animation and interviews, mostly for Arabic-language sport.",
+    "I run the video department at Al-Midan (Al Youm). Before that I edited there, and I have cut graphics for ON Sport, Sada El Balad, Kora Plus and 365Scores, and edited at Al-Shorouk from 2021 to 2025, including the 2022 Club World Cup and the 2024 Egyptian Super Cup.",
+    "I work in Premiere Pro and After Effects, and I build the graphics myself: Piero analysis, live broadcast packages, CGI, and the ranked bar charts that carry a stat across a whole minute without losing the viewer."
+  ],
+  "languages": [
+    ["Arabic", "Native"],
+    ["English", "Very good"],
+    ["Portuguese", "Intermediate"]
+  ],
+  "experience": [
+    ["Now", "Al-Midan (Al Youm)", "Head of video department"],
+    ["", "Al-Midan (Al Youm)", "Video editor"],
+    ["", "Al-Shorouk", "Video editor, 2021–2025"],
+    ["", "Kora Plus", "Director"],
+    ["", "365Scores", "Video editor"],
+    ["", "ON Sport", "CGI graphics and Piero analysis"],
+    ["", "Sada El Balad", "Live broadcast graphics"]
+  ],
+  "education": ["Bachelor of Media, International Academy of Engineering and Media Sciences", "Multimedia, 2021–2025"],
+  "credits": ["2022 Club World Cup", "2024 Egyptian Super Cup"]
+}
