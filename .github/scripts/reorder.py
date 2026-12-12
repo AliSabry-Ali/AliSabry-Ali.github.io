@@ -21,6 +21,7 @@ def get(*keys):
                 return v
     return ""
 
+action = get("what do you want to do").strip().lower()
 want = get("piece title").strip().lower()
 pos = get("new position").splitlines()[0].strip() if get("new position") else ""
 feature = bool(re.search(r'\[[xX]\]', get("lead the home page")))
@@ -45,9 +46,13 @@ if not match:
     sys.exit(f'No piece titled "{want}".')
 
 f, j = match
+if "hide" in action:
+    j["hidden"] = True
+elif "back" in action:
+    j["hidden"] = False
 if pos.isdigit():
     j["order"] = int(pos)
-if feature:
+if feature or "featured" in action:
     for g in files:
         k = json.load(open(g, encoding="utf-8"))
         if k.get("featured"):
@@ -55,5 +60,5 @@ if feature:
             json.dump(k, open(g, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     j["featured"] = True
 json.dump(j, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-print("updated", f, "order", j.get("order"), "featured", j.get("featured"))
+print("updated", f, "action", action, "order", j.get("order"), "featured", j.get("featured"), "hidden", j.get("hidden"))
 open("/tmp/done.txt", "w", encoding="utf-8").write(j.get("title", ""))

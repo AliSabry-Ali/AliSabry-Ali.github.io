@@ -25,6 +25,7 @@ def load_projects():
             p = json.load(f)
         p.setdefault("slug", name[:-5])
         out.append(p)
+    out = [p for p in out if not p.get("hidden")]
     out.sort(key=lambda p: (p.get("order", 999), p.get("title", "")))
     return out
 
