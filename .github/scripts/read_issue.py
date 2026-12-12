@@ -47,6 +47,7 @@ out = {
     "title": title,
     "slug": slug,
     "section": section or "Promos & matchday",
+    "position": get("position").splitlines()[0].strip() if get("position") else "",
     "duration": get("length").splitlines()[0].strip() if get("length") else "",
     "summary": get("one line about it").splitlines()[0].strip() if get("one line about it") else "",
     "body": get("longer description").strip(),

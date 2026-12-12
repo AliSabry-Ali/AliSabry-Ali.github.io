@@ -43,6 +43,12 @@ body:
       description: One frame from the video. If you leave this empty, one is taken from the video automatically.
       placeholder: Drag an image here, or leave empty
   - type: input
+    id: position
+    attributes:
+      label: Position (optional)
+      description: 1 puts it first on the work page. Leave empty to add it at the end.
+      placeholder: "1"
+  - type: input
     id: duration
     attributes:
       label: Length

@@ -1,0 +1,50 @@
+name: Move a piece
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+
+concurrency:
+  group: reorder
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  move:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'reorder') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the change
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/reorder.py
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "${{ github.event.issue.user.login }}"
+          git config user.email "${{ github.event.issue.user.login }}@users.noreply.github.com"
+          git add -A content/work
+          git commit -m "Reorder from issue #${{ github.event.issue.number }}"
+          git pull --rebase --autostash origin main
+          git push
+
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Done. The site updates in about two minutes."
+          gh issue close ${{ github.event.issue.number }}
+
+      - name: Rebuild the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main

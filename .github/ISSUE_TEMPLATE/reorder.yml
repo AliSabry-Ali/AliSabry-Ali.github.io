@@ -1,0 +1,25 @@
+name: Move a piece or change what leads
+description: Change the order of your work, or pick the piece that sits at the top of the home page.
+title: "Reorder"
+labels: ["reorder"]
+body:
+  - type: input
+    id: piece
+    attributes:
+      label: Piece title
+      description: Copy the title exactly as it appears on the site.
+      placeholder: Riyadh Derby promo
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: New position (optional)
+      description: 1 makes it first on the work page. 2 makes it second, and so on.
+      placeholder: "1"
+  - type: checkboxes
+    id: featured
+    attributes:
+      label: Lead the home page
+      options:
+        - label: Make this the featured piece at the top of the home page

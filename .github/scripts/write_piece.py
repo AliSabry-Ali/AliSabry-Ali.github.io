@@ -24,6 +24,9 @@ for f in glob.glob("content/work/*.json"):
         order = max(order, int(json.load(open(f, encoding="utf-8")).get("order", 0)) + 1)
     except Exception:
         pass
+wanted = str(fields.get("position") or "").strip()
+if wanted.isdigit():
+    order = int(wanted)
 
 piece = {
     "slug": slug,
