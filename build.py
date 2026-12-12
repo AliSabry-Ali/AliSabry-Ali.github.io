@@ -14,7 +14,21 @@ def read(p):
         return json.load(f)
 
 SITE = read("content/site.json")
-PROJECTS = read("content/projects.json")
+def load_projects():
+    """One JSON file per piece in content/work/. Order: the `order` number, then the title."""
+    d = os.path.join(ROOT, "content", "work")
+    out = []
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(d, name), encoding="utf-8") as f:
+            p = json.load(f)
+        p.setdefault("slug", name[:-5])
+        out.append(p)
+    out.sort(key=lambda p: (p.get("order", 999), p.get("title", "")))
+    return out
+
+PROJECTS = load_projects()
 E = lambda s: html.escape(str(s), quote=True)
 
 def categories():
@@ -71,8 +85,8 @@ def foot(base=""):
 
 def media_block(p, base, sizes, eager=False):
     """Poster over a blurred copy, so vertical footage sits in a landscape card without cropping."""
-    src = f"{base}media/{p['slug']}/{p['poster']}"
-    prev = f"{base}media/{p['slug']}/{p['preview']}"
+    src = f"{base}media/{p['poster']}"
+    prev = f"{base}media/{p['preview']}"
     load = "" if eager else ' loading="lazy"'
     return f"""<div class="media" style="--pos:{p.get('position','50% 50%')}">
       <img class="bg" src="{src}" alt="" aria-hidden="true"{load}>
@@ -94,24 +108,25 @@ def featured(p, base=""):
     return f"""<a class="hero-card" href="{base}work/{p['slug']}/index.html" data-project="{p['slug']}" data-category="{E(p['category'])}" aria-label="{E(p['title'])} — {E(p['category'])}">
       {media_block(p, base, '(max-width: 760px) 94vw, 60vw', eager=True)}
       <span class="hero-card-meta">
-        <span class="kicker">Latest</span>
+        <span class="kicker">Featured</span>
         <span class="t">{E(p['title'])}</span>
         <span class="c">{E(p['category'])} · {E(p['duration'])}</span>
       </span>
     </a>"""
 
+HOME_LIMIT = 6
+
 def build_index():
     feat = next((p for p in PROJECTS if p.get("featured")), PROJECTS[0])
     rest = [p for p in PROJECTS if p is not feat]
-    cats = categories()
-    sections = ""
-    for c in cats:
-        items = [p for p in PROJECTS if p["category"] == c]
-        cards = "\n".join(card(p, PROJECTS.index(p) + 1) for p in items)
-        sections += f"""<section class="cat" id="{E(c.lower().replace(' ','-').replace('&','and'))}">
-      <div class="cat-head"><h2>{E(c)}</h2><span class="count">{len(items):02d}</span></div>
-      <div class="grid">{cards}</div>
-    </section>\n"""
+    shown = rest[:HOME_LIMIT]
+    cards = "\n".join(card(p, PROJECTS.index(p) + 1) for p in shown)
+    cat_chips = "".join(
+        f'<a class="chip" href="work/index.html">{E(c)} <span>{len([p for p in PROJECTS if p["category"] == c]):02d}</span></a>'
+        for c in categories())
+    more = ""
+    if len(PROJECTS) > len(shown) + 1:
+        more = f'<p class="more-line"><a class="text-link" href="work/index.html">All {len(PROJECTS)} pieces <span aria-hidden="true">→</span></a></p>'
     body = f"""<main id="main">
   <section class="hero">
     <div class="hero-copy">
@@ -128,7 +143,11 @@ def build_index():
     {featured(feat)}
   </section>
   <div class="section-head"><h2>Selected work</h2><a href="work/index.html">All work <span aria-hidden="true">→</span></a></div>
-  {sections}
+  <div class="grid grid-home">
+{cards}
+  </div>
+  {more}
+  <nav class="cats" aria-label="Sections">{cat_chips}</nav>
   <section class="split">
     <div><p class="kicker">About</p><h2 class="h2">I cut football for a living.</h2></div>
     <div class="prose">
@@ -162,7 +181,7 @@ def build_work():
   <section class="page-head">
     <p class="kicker">Work</p>
     <h1 class="h1">{len(PROJECTS)} pieces, cut to length.</h1>
-    <p class="sub">Promos, motion, short-form and interviews. Hover a card to see it move.</p>
+    <p class="sub">{E(", ".join(c.lower() for c in cats[:-1]))} and {E(cats[-1].lower())}. Hover a card to see it move.</p>
   </section>
   <div class="filters" role="group" aria-label="Filter work by type">{chips}</div>
   <div class="grid grid-work" id="grid">
@@ -187,8 +206,8 @@ def build_project(p, i):
     meta.append(("Length", p["duration"]))
     meta.append(("Format", p["format"]))
     rows = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in meta)
-    poster = f"../../media/{p['slug']}/{p['poster']}"
-    prev = f"../../media/{p['slug']}/{p['preview']}"
+    poster = f"../../media/{p['poster']}"
+    prev = f"../../media/{p['preview']}"
     body = f"""<main id="main">
   <article class="project">
     <p class="back"><a href="../index.html"><span aria-hidden="true">←</span> All work</a></p>
@@ -276,11 +295,13 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    os.makedirs(os.path.join(OUT, "media"), exist_ok=True)
     for p in PROJECTS:
-        src = os.path.join(ROOT, "media", p["slug"])
-        if not os.path.isdir(src):
-            sys.exit(f"missing media for {p['slug']}")
-        shutil.copytree(src, os.path.join(OUT, "media", p["slug"]))
+        for key in ("poster", "preview"):
+            f = os.path.join(ROOT, "media", p[key])
+            if not os.path.isfile(f):
+                sys.exit(f"missing {key} for {p['slug']}: {p[key]}")
+            shutil.copy2(f, os.path.join(OUT, "media", p[key]))
     build_index()
     build_work()
     for i, p in enumerate(PROJECTS):

@@ -1,0 +1,17 @@
+{
+  "slug": "riyadh-derby",
+  "title": "Riyadh Derby",
+  "client": "Al-Maidan",
+  "category": "Promos & matchday",
+  "duration": "0:32",
+  "format": "16:9 · 4K",
+  "aspect": "1.7778",
+  "year": "",
+  "summary": "Matchday promo for the Riyadh derby.",
+  "body": "A matchday promo for Al-Hilal against Al-Nassr, cut in 4K around player portraits, the trophy and the kick-off card. Built to run as the match approaches, when the only job is to make people feel the game is close.",
+  "poster": "riyadh-derby-poster.jpg",
+  "preview": "riyadh-derby-preview.mp4",
+  "position": "50% 42%",
+  "featured": true,
+  "order": 1
+}

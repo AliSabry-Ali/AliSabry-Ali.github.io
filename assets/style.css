@@ -175,4 +175,12 @@ aside .mini:not(:first-child){margin-top:34px}
   .filters{gap:6px}
   .chip{padding:7px 11px;font-size:10px}
 }
+
+/* ---- home grid, category strip, more line ---- */
+.grid-home{margin-bottom:8px}
+.more-line{margin:26px 0 0;text-align:right}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(28px,3vw,44px) 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.cats .chip{text-decoration:none}
+@media (max-width:760px){.more-line{text-align:left}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}

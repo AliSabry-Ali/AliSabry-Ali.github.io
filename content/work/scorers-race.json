@@ -1,0 +1,15 @@
+{
+  "slug": "scorers-race",
+  "title": "Scorers race",
+  "client": "",
+  "category": "Motion & data",
+  "duration": "0:18",
+  "format": "4:5 · 1080p",
+  "aspect": "0.7993",
+  "summary": "A bar-chart race through a tournament's top scorers.",
+  "body": "A bar-chart race through a tournament's leading players. Portraits are cut out and tracked to the bars so the ranking climbs while the faces stay legible on a phone.",
+  "poster": "scorers-race-poster.jpg",
+  "preview": "scorers-race-preview.mp4",
+  "position": "50% 45%",
+  "order": 4
+}
