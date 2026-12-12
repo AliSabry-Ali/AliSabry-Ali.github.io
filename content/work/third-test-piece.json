@@ -1,0 +1,17 @@
+{
+  "slug": "third-test-piece",
+  "title": "Third test piece",
+  "client": "",
+  "category": "Interviews",
+  "featured": false,
+  "order": 11,
+  "duration": "0:24",
+  "format": "16:9",
+  "aspect": "1.6667",
+  "summary": "A test piece added through the form.",
+  "body": "Checking that the whole path works end to end.",
+  "video": "",
+  "poster": "third-test-piece-poster.jpg",
+  "preview": "third-test-piece-preview.mp4",
+  "position": "50% 50%"
+}
