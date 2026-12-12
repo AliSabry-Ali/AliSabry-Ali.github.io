@@ -45,6 +45,10 @@
   // Click-to-play on a project page.
   $$('.player .play').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.external === '1') {
+        window.open(btn.dataset.src, '_blank', 'noopener');
+        return;
+      }
       const video = document.createElement('video');
       video.src = btn.dataset.src;
       video.controls = true;

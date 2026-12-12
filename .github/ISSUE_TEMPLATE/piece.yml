@@ -1,0 +1,70 @@
+name: Add a piece of work
+description: Fill this in and the site updates itself in about two minutes.
+title: "New piece"
+labels: ["add-piece"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill the boxes below. Drag your video into the preview box. That is all you need to do.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Riyadh Derby promo
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Which part of the site does it belong to?
+      options:
+        - Promos & matchday
+        - Motion & data
+        - Short-form edits
+        - Interviews
+        - AI edits
+        - News reports
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview video
+      description: Drag a short clip here (6 to 8 seconds, muted, under 20 MB). This is what plays when someone hovers the card.
+      placeholder: Drag the file here
+    validations:
+      required: true
+  - type: textarea
+    id: poster
+    attributes:
+      label: Poster image (optional)
+      description: One frame from the video. If you leave this empty, one is taken from the video automatically.
+      placeholder: Drag an image here, or leave empty
+  - type: input
+    id: duration
+    attributes:
+      label: Length
+      placeholder: "0:45"
+  - type: textarea
+    id: summary
+    attributes:
+      label: One line about it
+      placeholder: Matchday promo for the Riyadh derby.
+  - type: textarea
+    id: body
+    attributes:
+      label: Longer description (optional)
+      placeholder: Two or three sentences.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the full video (optional)
+      placeholder: https://www.youtube.com/watch?v=...
+  - type: checkboxes
+    id: featured
+    attributes:
+      label: Featured
+      options:
+        - label: Put this piece in the big slot at the top of the home page

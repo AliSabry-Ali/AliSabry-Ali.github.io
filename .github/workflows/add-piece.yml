@@ -1,0 +1,59 @@
+name: Add a piece from an issue
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'add-piece') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the form
+        id: f
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/read_issue.py
+
+      - name: Fetch the files
+        run: |
+          mkdir -p media
+          curl -sL -o "/tmp/in_${{ steps.f.outputs.preview_ext }}" "${{ steps.f.outputs.preview_url }}"
+          ls -la /tmp/in_* || true
+
+      - name: Make the preview and poster
+        run: |
+          SLUG="${{ steps.f.outputs.slug }}"
+          IN=$(ls /tmp/in_* | head -1)
+          ffmpeg -y -v error -i "$IN" -t 8 -an -vf "scale=-2:720" -c:v libx264 -crf 30 -movflags +faststart "media/${SLUG}-preview.mp4"
+          if [ -n "${{ steps.f.outputs.poster_url }}" ]; then
+            curl -sL -o "media/${SLUG}-poster.jpg" "${{ steps.f.outputs.poster_url }}"
+          else
+            ffmpeg -y -v error -ss 1 -i "$IN" -frames:v 1 -vf "scale=1280:-2" -q:v 4 "media/${SLUG}-poster.jpg"
+          fi
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN" > /tmp/dur.txt
+          ls -la media/${SLUG}-*
+
+      - name: Write the piece
+        run: python3 .github/scripts/write_piece.py
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "${{ github.event.issue.user.login }}"
+          git config user.email "${{ github.event.issue.user.login }}@users.noreply.github.com"
+          git add -A media content/work
+          git commit -m "Add piece from issue #${{ github.event.issue.number }}: ${{ steps.f.outputs.title }}"
+          git push
+
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue comment ${{ github.event.issue.number }} --body "Added: ${{ steps.f.outputs.title }}. It will be live in about two minutes." && gh issue close ${{ github.event.issue.number }}
