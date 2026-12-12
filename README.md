@@ -11,6 +11,15 @@ build.py                turns the above into dist/
 dist/                   the finished site (this is what gets published)
 ```
 
+
+## Adding work from a browser (no terminal)
+
+Open https://github.com/alisabrywch00-code/alisabrywch00-code.github.io/issues/new?template=piece.yml
+
+Fill the form, drag in a short clip (6-8 seconds, muted, under 20 MB), press **Submit new issue**.
+A workflow cuts the preview, makes the poster if you left that box empty, writes the entry and rebuilds the site.
+The piece is live in about two minutes and the issue closes itself.
+
 ## Change a line of text
 
 Open `content/site.json`, edit the value, save. Then run:
