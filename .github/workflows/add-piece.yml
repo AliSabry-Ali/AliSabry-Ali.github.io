@@ -5,6 +5,10 @@ on:
     types: [opened, edited]
   workflow_dispatch:
 
+concurrency:
+  group: add-piece
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
@@ -56,6 +60,7 @@ jobs:
           git config user.email "${{ github.event.issue.user.login }}@users.noreply.github.com"
           git add -A media content/work
           git commit -m "Add piece from issue #${{ github.event.issue.number }}: ${{ steps.f.outputs.title }}"
+          git pull --rebase --autostash origin main
           git push
 
       - name: Close the issue
