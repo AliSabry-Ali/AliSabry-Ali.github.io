@@ -91,10 +91,11 @@ def media_block(p, base, sizes, eager=False):
     src = f"{base}media/{p['poster']}"
     prev = f"{base}media/{p['preview']}"
     load = "" if eager else ' loading="lazy"'
+    vid = f'<video muted loop playsinline preload="none" data-preview="{prev}" aria-hidden="true" tabindex="-1"></video>' if p.get("preview") else ""
     return f"""<div class="media" style="--pos:{p.get('position','50% 50%')}">
       <img class="bg" src="{src}" alt="" aria-hidden="true"{load}>
       <img class="fg" src="{src}" alt="" sizes="{sizes}"{load}>
-      <video muted loop playsinline preload="none" data-preview="{prev}" aria-hidden="true" tabindex="-1"></video>
+      {vid}
     </div>"""
 
 def card(p, i, base="", sizes="(max-width: 760px) 92vw, 46vw", eager=False):
@@ -211,15 +212,19 @@ def build_project(p, i):
     meta.append(("Format", p["format"]))
     rows = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in meta)
     poster = f"../../media/{p['poster']}"
+
     prev = f"../../media/{p['preview']}"
+    play_btn = ""
+    if p.get("preview"):
+        play_btn = ('<button class="play" type="button" data-src="' + prev + '" data-external="0" data-title="'
+                    + E(p["title"]) + '" aria-label="Play ' + E(p["title"]) + '">'
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg></button>')
     body = f"""<main id="main">
   <article class="project">
     <p class="back"><a href="../index.html"><span aria-hidden="true">←</span> All work</a></p>
     <div class="player" style="--ar:{p['aspect']};aspect-ratio:{p['aspect']}">
       <img src="{poster}" alt="" style="object-position:{p.get('position','50% 50%')}">
-      <button class="play" type="button" data-src="{prev}" data-external="0" data-title="{E(p['title'])}" aria-label="Play {E(p['title'])}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg>
-      </button>
+      {play_btn}
     </div>
     <div class="project-head">
       <h1>{E(p['title'])}</h1>
@@ -308,11 +313,12 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     os.makedirs(os.path.join(OUT, "media"), exist_ok=True)
     for p in PROJECTS:
-        for key in ("poster", "preview"):
-            f = os.path.join(ROOT, "media", p[key])
-            if not os.path.isfile(f):
-                sys.exit(f"missing {key} for {p['slug']}: {p[key]}")
-            shutil.copy2(f, os.path.join(OUT, "media", p[key]))
+        f = os.path.join(ROOT, "media", p["poster"])
+        if not os.path.isfile(f):
+            sys.exit(f"missing poster for {p['slug']}: {p['poster']}")
+        shutil.copy2(f, os.path.join(OUT, "media", p["poster"]))
+        if p.get("preview") and os.path.isfile(os.path.join(ROOT, "media", p["preview"])):
+            shutil.copy2(os.path.join(ROOT, "media", p["preview"]), os.path.join(OUT, "media", p["preview"]))
     build_index()
     build_work()
     for i, p in enumerate(PROJECTS):

@@ -1,0 +1,16 @@
+{
+  "slug": "yu-tennis-promo",
+  "title": "Tennis promo",
+  "client": "",
+  "category": "Promos & matchday",
+  "featured": false,
+  "order": 69,
+  "duration": "0:20",
+  "format": "9:16",
+  "aspect": "0.5625",
+  "summary": "Tennis promo — promos & matchday.",
+  "body": "",
+  "poster": "yu-tennis-promo-poster.jpg",
+  "preview": "",
+  "position": "50% 50%"
+}
