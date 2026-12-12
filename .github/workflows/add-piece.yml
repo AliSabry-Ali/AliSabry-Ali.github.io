@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 jobs:
   add:
@@ -63,3 +64,8 @@ jobs:
         run: |
           gh issue comment ${{ github.event.issue.number }} --body "Added and publishing now: ${{ steps.f.outputs.title }}"
           gh issue close ${{ github.event.issue.number }}
+
+      - name: Rebuild the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main
