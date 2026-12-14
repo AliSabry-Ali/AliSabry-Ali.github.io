@@ -326,6 +326,10 @@ def main():
         build_project(p, i)
     build_about()
     build_contact()
+    # The stats-graphic tool is a standalone page served at /al-hamza/.
+    tool_src = os.path.join(ROOT, "al-hamza")
+    if os.path.isdir(tool_src):
+        shutil.copytree(tool_src, os.path.join(OUT, "al-hamza"))
     print(f"built {len(PROJECTS)} projects into dist/")
 
 if __name__ == "__main__":

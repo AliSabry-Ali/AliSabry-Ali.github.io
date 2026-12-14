@@ -85,3 +85,7 @@ ffmpeg -ss 12.4 -i source.mp4 -frames:v 1 -vf scale=1920:-2 -q:v 3 media/<slug>/
 ```
 
 `-ss 12` is where the preview starts. Pick a moment where something is happening.
+
+## The stats tool at `/al-hamza/`
+
+`al-hamza/index.html` is a standalone broadcast stats-graphic tool (one self-contained HTML file, no external assets). `build.py` copies it into `dist/al-hamza/`, so it publishes at https://alisabry-ali.github.io/al-hamza/. It is not linked from any page.
